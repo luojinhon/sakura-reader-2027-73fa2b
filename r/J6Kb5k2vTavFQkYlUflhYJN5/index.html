@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1f8">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="《樱云旮话》2027 Ver.（试阅版）在线阅读室">
+  <title>樱云旮话 · 在线阅读</title>
+  <link rel="icon" type="image/svg+xml" href="/sakura-reader-2027-73fa2b/assets/favicon.svg">
+  <link rel="stylesheet" href="/sakura-reader-2027-73fa2b/assets/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand" aria-label="樱云旮话 2027 Ver. 试阅版 在线阅读">
+      <span class="brand-seal" aria-hidden="true">樱</span>
+      <span class="brand-name">樱云旮话</span>
+      <span class="edition-badge"><span class="badge-full">2027 Ver. · 试阅版</span><span class="badge-short">2027 · 试阅</span></span>
+      <span class="brand-tag">在线阅读室</span>
+    </div>
+    <div class="top-actions">
+      <button class="share-btn" id="shareBtn" type="button" aria-label="分享在线阅读链接" title="分享在线阅读链接" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8.2 7.8M12 4l3.8 3.8M5.5 13.2v4.3A2.5 2.5 0 0 0 8 20h8a2.5 2.5 0 0 0 2.5-2.5v-4.3"/></svg>
+        <span class="share-label">分享</span>
+      </button>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <main class="reader" id="reader">
+    <div class="book-viewport" id="bookViewport">
+      <div class="book" id="book" aria-label="刊物正文"></div>
+    </div>
+    <div class="end-note" id="endNote" hidden aria-hidden="true">
+      <span class="end-ornament">❀</span>
+      <span>卷末 · 感谢试阅</span>
+      <span class="end-ornament">❀</span>
+    </div>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="阅读控制">
+    <button class="dock-btn" id="prevBtn" type="button" aria-label="上一页" title="上一页（←）" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <button class="page-indicator" id="pageBtn" type="button" aria-label="跳转页码" aria-haspopup="dialog" title="跳转到指定页" disabled>
+      <span class="page-current" id="currentPage">1</span><span class="page-slash">/</span><span class="page-total" id="totalPages">—</span>
+    </button>
+    <button class="dock-btn" id="nextBtn" type="button" aria-label="下一页" title="下一页（→）" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+    </button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button class="dock-btn dock-btn--zoom" id="zoomOutBtn" type="button" aria-label="缩小" title="缩小（−）" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+    </button>
+    <button class="zoom-level" id="zoomResetBtn" type="button" aria-label="当前适宽显示，点击恢复适宽" title="恢复适宽（0）" disabled>100%</button>
+    <button class="dock-btn dock-btn--zoom" id="zoomInBtn" type="button" aria-label="放大" title="放大（+）" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+    </button>
+    <button class="dock-btn dock-btn--thumbs" id="thumbsBtn" type="button" aria-label="打开页面缩略图" aria-expanded="false" aria-controls="pageDrawer" title="页览（全部页面）" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/></svg>
+    </button>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="pageDrawer" aria-label="页面缩略图" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title">页览</h2>
+        <p class="drawer-hint">轻点缩略图，翻到想读的那一页</p>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="关闭页览" title="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="全部页面"></div>
+  </aside>
+
+  <dialog class="jump-dialog" id="jumpDialog" aria-labelledby="jumpTitle">
+    <form class="jump-form" id="jumpForm" novalidate>
+      <div class="jump-emblem" aria-hidden="true">页</div>
+      <h2 class="jump-title" id="jumpTitle">翻到第几页？</h2>
+      <p class="jump-sub">全书共 <span id="jumpTotal">134</span> 页，输入页码即可直达</p>
+      <div class="jump-field">
+        <button class="jump-step" id="jumpMinus" type="button" aria-label="页码减一">−</button>
+        <label class="jump-input-wrap">
+          <span class="sr-only">页码</span>
+          <input class="jump-input" id="pageInput" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="134" step="1" value="1" autocomplete="off" required>
+        </label>
+        <span class="jump-max">/ <span id="jumpMax">134</span></span>
+        <button class="jump-step" id="jumpPlus" type="button" aria-label="页码加一">+</button>
+      </div>
+      <input class="jump-range" id="pageRange" type="range" min="1" max="134" step="1" value="1" aria-label="拖动选择页码">
+      <div class="jump-actions">
+        <button class="btn-ghost" id="jumpCancel" type="button">再等等</button>
+        <button class="btn-primary" id="jumpGo" type="submit">翻到这一页</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="loading" id="loading" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-seal" aria-hidden="true"><span>樱</span></div>
+      <p class="loading-kicker">在线阅读室</p>
+      <h2 class="loading-title">樱云旮话</h2>
+      <p class="loading-edition">2027 Ver. <i></i> 试阅版</p>
+      <div class="loading-track is-indeterminate" id="loadingTrack"><div class="loading-fill" id="loadingFill"></div></div>
+      <p class="loading-text" id="loadingText">正在展开书页…</p>
+      <button class="retry-btn" id="retryBtn" type="button" hidden>重新加载</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">在线阅读室需要启用 JavaScript，请换用现代浏览器后重新打开本链接。</div></noscript>
+  <script type="module" src="/sakura-reader-2027-73fa2b/assets/app.js"></script>
+</body>
+</html>
